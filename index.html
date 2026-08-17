@@ -1,0 +1,2678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SAVORA | Fine Dining Restaurant</title>
+
+    <meta name="description"
+          content="Savora - Fine dining restaurant offering delicious food, elegant ambiance, gallery and online table reservations.">
+
+    <style>
+        /* =========================================================
+           SAVORA RESTAURANT
+           COMPLETE HTML + CSS + JAVASCRIPT
+           ========================================================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --gold: #d4a84f;
+            --gold-light: #f0ca72;
+            --dark: #0b0b0b;
+            --dark-2: #111111;
+            --dark-3: #181818;
+            --cream: #f8f4ec;
+            --white: #ffffff;
+            --gray: #b8b8b8;
+            --red: #a94732;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--dark);
+            color: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        button,
+        input,
+        select,
+        textarea {
+            font: inherit;
+        }
+
+        /* =========================================================
+           NAVIGATION
+           ========================================================= */
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 18px 6%;
+            background: rgba(5, 5, 5, 0.75);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(212, 168, 79, 0.15);
+            transition: 0.3s ease;
+        }
+
+        header.scrolled {
+            background: rgba(5, 5, 5, 0.96);
+            padding: 12px 6%;
+        }
+
+        .nav {
+            max-width: 1250px;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: 4px;
+            color: var(--gold);
+        }
+
+        .logo span {
+            display: block;
+            color: white;
+            font-size: 9px;
+            letter-spacing: 5px;
+            text-align: center;
+            margin-top: -5px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #eee;
+            font-size: 14px;
+            font-weight: 600;
+            position: relative;
+            transition: 0.3s;
+        }
+
+        .nav-links a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -7px;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--gold);
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-btn {
+            padding: 10px 18px;
+            border: 1px solid var(--gold);
+            color: var(--gold) !important;
+            border-radius: 30px;
+        }
+
+        .nav-btn:hover {
+            background: var(--gold);
+            color: #000 !important;
+        }
+
+        .menu-toggle {
+            display: none;
+            border: none;
+            background: transparent;
+            color: white;
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        /* =========================================================
+           HERO
+           ========================================================= */
+
+        .hero {
+            min-height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+            background:
+                linear-gradient(rgba(0,0,0,.65), rgba(0,0,0,.75)),
+                url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=2000&q=85")
+                center/cover no-repeat;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at center,
+                        rgba(212,168,79,.10),
+                        transparent 50%);
+        }
+
+        .hero-content {
+            position: relative;
+            max-width: 850px;
+            padding: 100px 25px 40px;
+            animation: heroAppear 1.2s ease;
+        }
+
+        .eyebrow {
+            color: var(--gold-light);
+            font-size: 14px;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .hero h1 {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(55px, 9vw, 105px);
+            line-height: 0.95;
+            letter-spacing: 5px;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 span {
+            color: var(--gold);
+        }
+
+        .hero p {
+            color: #ddd;
+            max-width: 650px;
+            margin: auto;
+            font-size: 17px;
+        }
+
+        .hero-buttons {
+            margin-top: 35px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 27px;
+            border-radius: 4px;
+            border: 1px solid var(--gold);
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: 700;
+        }
+
+        .btn-primary {
+            background: var(--gold);
+            color: #111;
+        }
+
+        .btn-primary:hover {
+            background: var(--gold-light);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(212,168,79,.2);
+        }
+
+        .btn-outline {
+            color: white;
+            background: transparent;
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: black;
+            transform: translateY(-3px);
+        }
+
+        .scroll-down {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--gold);
+            font-size: 12px;
+            letter-spacing: 3px;
+        }
+
+        .scroll-down::after {
+            content: "↓";
+            display: block;
+            font-size: 22px;
+            animation: bounce 1.5s infinite;
+        }
+
+        /* =========================================================
+           GENERAL SECTIONS
+           ========================================================= */
+
+        section {
+            padding: 100px 6%;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 55px;
+        }
+
+        .section-heading .small {
+            color: var(--gold);
+            letter-spacing: 4px;
+            font-size: 12px;
+            text-transform: uppercase;
+        }
+
+        .section-heading h2 {
+            font-family: Georgia, serif;
+            font-size: clamp(36px, 5vw, 55px);
+            margin: 8px 0 12px;
+        }
+
+        .section-heading p {
+            color: var(--gray);
+            max-width: 650px;
+            margin: auto;
+        }
+
+        /* =========================================================
+           ABOUT
+           ========================================================= */
+
+        .about {
+            background: var(--dark-2);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 70px;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+
+        .about-image::after {
+            content: "";
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: -20px;
+            bottom: -20px;
+            border: 1px solid var(--gold);
+            z-index: -1;
+        }
+
+        .about-content .small {
+            color: var(--gold);
+            letter-spacing: 4px;
+            font-size: 12px;
+        }
+
+        .about-content h2 {
+            font-family: Georgia, serif;
+            font-size: 45px;
+            margin: 10px 0 20px;
+        }
+
+        .about-content p {
+            color: var(--gray);
+            margin-bottom: 18px;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .feature {
+            border-top: 1px solid #333;
+            padding-top: 15px;
+        }
+
+        .feature strong {
+            display: block;
+            color: var(--gold);
+            font-size: 22px;
+        }
+
+        .feature span {
+            color: #aaa;
+            font-size: 12px;
+        }
+
+        /* =========================================================
+           MENU
+           ========================================================= */
+
+        .menu-section {
+            background: #0d0d0d;
+        }
+
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+
+        .filter-btn {
+            background: transparent;
+            color: #ccc;
+            border: 1px solid #333;
+            padding: 10px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--gold);
+            color: #111;
+            border-color: var(--gold);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .menu-card {
+            background: #151515;
+            border: 1px solid #252525;
+            border-radius: 7px;
+            overflow: hidden;
+            transition: 0.35s;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(212,168,79,.5);
+            box-shadow: 0 20px 40px rgba(0,0,0,.3);
+        }
+
+        .menu-img {
+            height: 220px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .menu-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.5s;
+        }
+
+        .menu-card:hover .menu-img img {
+            transform: scale(1.08);
+        }
+
+        .tag {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--gold);
+            color: #111;
+            padding: 5px 10px;
+            font-size: 10px;
+            font-weight: bold;
+            border-radius: 20px;
+        }
+
+        .menu-info {
+            padding: 22px;
+        }
+
+        .menu-title {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .menu-title h3 {
+            font-family: Georgia, serif;
+            font-size: 20px;
+        }
+
+        .price {
+            color: var(--gold);
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .menu-info p {
+            color: #999;
+            font-size: 13px;
+        }
+
+        .menu-card.hide {
+            display: none;
+        }
+
+        /* =========================================================
+           GALLERY
+           ========================================================= */
+
+        .gallery {
+            background: var(--dark-2);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-auto-rows: 220px;
+            gap: 12px;
+        }
+
+        .gallery-item {
+            overflow: hidden;
+            position: relative;
+            border-radius: 4px;
+        }
+
+        .gallery-item.large {
+            grid-column: span 2;
+            grid-row: span 2;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: .5s;
+        }
+
+        .gallery-item::after {
+            content: "VIEW";
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0,0,0,.55);
+            color: var(--gold);
+            font-weight: bold;
+            letter-spacing: 3px;
+            opacity: 0;
+            transition: .3s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.08);
+        }
+
+        .gallery-item:hover::after {
+            opacity: 1;
+        }
+
+        /* =========================================================
+           RESERVATION
+           ========================================================= */
+
+        .reservation {
+            background:
+                linear-gradient(rgba(0,0,0,.82), rgba(0,0,0,.88)),
+                url("https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?auto=format&fit=crop&w=1800&q=80")
+                center/cover fixed;
+        }
+
+        .reservation-box {
+            max-width: 950px;
+            margin: auto;
+            background: rgba(15,15,15,.92);
+            border: 1px solid #333;
+            padding: 45px;
+            border-radius: 8px;
+        }
+
+        .reservation-form {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .form-group.full {
+            grid-column: span 2;
+        }
+
+        .form-group label {
+            font-size: 12px;
+            color: #ccc;
+            letter-spacing: .5px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 13px 14px;
+            background: #0b0b0b;
+            color: white;
+            border: 1px solid #333;
+            border-radius: 4px;
+            outline: none;
+            transition: .3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--gold);
+        }
+
+        .form-group textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        .reservation-submit {
+            margin-top: 10px;
+            grid-column: span 2;
+        }
+
+        .confirmation {
+            display: none;
+            margin-top: 25px;
+            padding: 18px;
+            border: 1px solid #397c50;
+            background: rgba(39,125,65,.12);
+            color: #9ce6b1;
+            border-radius: 5px;
+            text-align: center;
+        }
+
+        .confirmation.show {
+            display: block;
+            animation: fadeIn .5s ease;
+        }
+
+        /* =========================================================
+           LOCATION
+           ========================================================= */
+
+        .location {
+            background: #0d0d0d;
+        }
+
+        .location-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 35px;
+        }
+
+        .location-card {
+            background: #151515;
+            border: 1px solid #272727;
+            padding: 35px;
+            border-radius: 7px;
+        }
+
+        .location-card h3 {
+            font-family: Georgia, serif;
+            color: var(--gold);
+            font-size: 26px;
+            margin-bottom: 20px;
+        }
+
+        .location-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .location-icon {
+            font-size: 22px;
+            min-width: 30px;
+        }
+
+        .location-row strong {
+            display: block;
+            margin-bottom: 3px;
+        }
+
+        .location-row span {
+            color: #999;
+            font-size: 14px;
+        }
+
+        .map-box {
+            min-height: 350px;
+            border-radius: 7px;
+            border: 1px solid #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 30px;
+            background:
+                linear-gradient(rgba(0,0,0,.65), rgba(0,0,0,.65)),
+                url("https://images.unsplash.com/photo-1526772662000-3f88f10405ff?auto=format&fit=crop&w=1200&q=80")
+                center/cover;
+        }
+
+        .map-content h3 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .map-content p {
+            color: #ccc;
+            margin-bottom: 20px;
+        }
+
+        /* =========================================================
+           BLOG
+           ========================================================= */
+
+        .blog {
+            background: var(--dark-2);
+        }
+
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .blog-card {
+            background: #121212;
+            border: 1px solid #252525;
+            border-radius: 6px;
+            overflow: hidden;
+            transition: .3s;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-7px);
+            border-color: #555;
+        }
+
+        .blog-card img {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+        }
+
+        .blog-content {
+            padding: 22px;
+        }
+
+        .blog-date {
+            color: var(--gold);
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .blog-content h3 {
+            font-family: Georgia, serif;
+            margin: 8px 0;
+            font-size: 22px;
+        }
+
+        .blog-content p {
+            color: #999;
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+
+        .read-more {
+            color: var(--gold);
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        /* =========================================================
+           CTA
+           ========================================================= */
+
+        .cta {
+            padding: 80px 6%;
+            background: var(--gold);
+            color: #111;
+            text-align: center;
+        }
+
+        .cta h2 {
+            font-family: Georgia, serif;
+            font-size: clamp(32px, 5vw, 50px);
+        }
+
+        .cta p {
+            margin: 10px auto 25px;
+            max-width: 600px;
+        }
+
+        .cta .btn {
+            background: #111;
+            color: white;
+            border-color: #111;
+        }
+
+        .cta .btn:hover {
+            background: white;
+            color: #111;
+        }
+
+        /* =========================================================
+           FOOTER
+           ========================================================= */
+
+        footer {
+            background: #050505;
+            padding: 60px 6% 25px;
+            border-top: 1px solid #222;
+        }
+
+        .footer-grid {
+            max-width: 1200px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+        }
+
+        .footer-brand .logo {
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        .footer-brand p {
+            color: #888;
+            max-width: 350px;
+            font-size: 14px;
+        }
+
+        footer h4 {
+            color: var(--gold);
+            margin-bottom: 15px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 8px;
+        }
+
+        .footer-links a {
+            color: #888;
+            font-size: 13px;
+            transition: .2s;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold);
+        }
+
+        .socials {
+            display: flex;
+            gap: 10px;
+        }
+
+        .social {
+            width: 40px;
+            height: 40px;
+            border: 1px solid #333;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            transition: .3s;
+        }
+
+        .social:hover {
+            background: var(--gold);
+            border-color: var(--gold);
+            color: #111;
+            transform: translateY(-4px);
+        }
+
+        .copyright {
+            max-width: 1200px;
+            margin: 45px auto 0;
+            padding-top: 20px;
+            border-top: 1px solid #222;
+            color: #666;
+            font-size: 12px;
+            text-align: center;
+        }
+
+        /* =========================================================
+           BACK TO TOP
+           ========================================================= */
+
+        .top-btn {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            border: 1px solid var(--gold);
+            background: var(--gold);
+            color: #111;
+            cursor: pointer;
+            display: none;
+            z-index: 999;
+            font-size: 18px;
+        }
+
+        .top-btn.show {
+            display: block;
+        }
+
+        /* =========================================================
+           ANIMATIONS
+           ========================================================= */
+
+        @keyframes heroAppear {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(7px);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* =========================================================
+           RESPONSIVE DESIGN
+           ========================================================= */
+
+        @media (max-width: 1000px) {
+
+            .nav-links {
+                gap: 15px;
+            }
+
+            .menu-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .blog-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 760px) {
+
+            header {
+                padding: 15px 5%;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: rgba(8,8,8,.98);
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0;
+                max-height: 0;
+                overflow: hidden;
+                transition: .4s ease;
+                border-bottom: 1px solid #222;
+            }
+
+            .nav-links.open {
+                max-height: 500px;
+            }
+
+            .nav-links li {
+                text-align: center;
+            }
+
+            .nav-links a {
+                display: block;
+                padding: 15px;
+            }
+
+            .nav-btn {
+                display: inline-block !important;
+                margin: 8px auto;
+            }
+
+            section {
+                padding: 75px 5%;
+            }
+
+            .hero h1 {
+                font-size: 60px;
+            }
+
+            .about-grid,
+            .location-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-image img {
+                height: 350px;
+            }
+
+            .about-image::after {
+                right: -10px;
+                bottom: -10px;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+                grid-auto-rows: 170px;
+            }
+
+            .gallery-item.large {
+                grid-column: span 2;
+                grid-row: span 2;
+            }
+
+            .reservation-box {
+                padding: 25px;
+            }
+
+            .reservation-form {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full,
+            .reservation-submit {
+                grid-column: span 1;
+            }
+
+            .blog-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+
+            .logo {
+                font-size: 23px;
+            }
+
+            .hero h1 {
+                font-size: 50px;
+            }
+
+            .hero p {
+                font-size: 14px;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-item.large {
+                grid-column: span 1;
+                grid-row: span 1;
+            }
+
+            .gallery-item {
+                height: 220px;
+            }
+
+            .reservation-box {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- =========================================================
+         NAVIGATION
+         ========================================================= -->
+
+    <header id="header">
+
+        <nav class="nav">
+
+            <a href="#home" class="logo">
+                SAVORA
+                <span>FINE DINING</span>
+            </a>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">
+                ☰
+            </button>
+
+            <ul class="nav-links" id="navLinks">
+
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#reservation">Reservation</a></li>
+                <li><a href="#location">Location</a></li>
+                <li><a href="#blog">Blog</a></li>
+
+                <li>
+                    <a href="#reservation" class="nav-btn">
+                        Book a Table
+                    </a>
+                </li>
+
+            </ul>
+
+        </nav>
+
+    </header>
+
+
+    <!-- =========================================================
+         HOME
+         ========================================================= -->
+
+    <main>
+
+        <section class="hero" id="home">
+
+            <div class="hero-content">
+
+                <div class="eyebrow">
+                    Welcome To Savora
+                </div>
+
+                <h1>
+                    TASTE THE
+                    <span>EXTRAORDINARY</span>
+                </h1>
+
+                <p>
+                    Experience an unforgettable journey of flavors,
+                    crafted with passion and served in an elegant
+                    atmosphere.
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a href="#menu" class="btn btn-primary">
+                        Explore Our Menu
+                    </a>
+
+                    <a href="#reservation" class="btn btn-outline">
+                        Reserve A Table
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="scroll-down">
+                SCROLL
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             ABOUT US
+             ===================================================== -->
+
+        <section class="about" id="about">
+
+            <div class="container">
+
+                <div class="about-grid">
+
+                    <div class="about-image">
+                        <img
+                            src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1000&q=85"
+                            alt="Savora restaurant food"
+                            loading="lazy">
+                    </div>
+
+                    <div class="about-content">
+
+                        <div class="small">
+                            Our Story
+                        </div>
+
+                        <h2>
+                            Where Passion
+                            Meets The Plate
+                        </h2>
+
+                        <p>
+                            Savora was created from a simple belief:
+                            extraordinary food should create extraordinary
+                            memories.
+                        </p>
+
+                        <p>
+                            Our chefs combine traditional culinary
+                            techniques with modern creativity to bring
+                            carefully selected ingredients to your table.
+                        </p>
+
+                        <p>
+                            Every dish is prepared with attention to detail,
+                            from the first ingredient to the final presentation.
+                        </p>
+
+                        <div class="features">
+
+                            <div class="feature">
+                                <strong>12+</strong>
+                                <span>YEARS EXPERIENCE</span>
+                            </div>
+
+                            <div class="feature">
+                                <strong>40+</strong>
+                                <span>SIGNATURE DISHES</span>
+                            </div>
+
+                            <div class="feature">
+                                <strong>5★</strong>
+                                <span>DINING EXPERIENCE</span>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             MENU
+             ===================================================== -->
+
+        <section class="menu-section" id="menu">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <div class="small">
+                        Discover
+                    </div>
+
+                    <h2>
+                        Our Menu
+                    </h2>
+
+                    <p>
+                        Explore our carefully crafted selection of
+                        signature dishes and seasonal favorites.
+                    </p>
+
+                </div>
+
+
+                <div class="filter-buttons">
+
+                    <button class="filter-btn active"
+                            data-filter="all">
+                        All
+                    </button>
+
+                    <button class="filter-btn"
+                            data-filter="vegetarian">
+                        Vegetarian
+                    </button>
+
+                    <button class="filter-btn"
+                            data-filter="non-vegetarian">
+                        Non-Vegetarian
+                    </button>
+
+                    <button class="filter-btn"
+                            data-filter="special">
+                        Special
+                    </button>
+
+                </div>
+
+
+                <div class="menu-grid">
+
+                    <!-- ITEM 1 -->
+
+                    <article class="menu-card"
+                             data-category="vegetarian">
+
+                        <div class="menu-img">
+
+                            <img
+                                src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=800&q=80"
+                                alt="Garden salad"
+                                loading="lazy">
+
+                            <span class="tag">
+                                VEG
+                            </span>
+
+                        </div>
+
+                        <div class="menu-info">
+
+                            <div class="menu-title">
+                                <h3>Garden Harvest</h3>
+                                <span class="price">₹280</span>
+                            </div>
+
+                            <p>
+                                Fresh greens, roasted vegetables,
+                                herbs and house dressing.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- ITEM 2 -->
+
+                    <article class="menu-card"
+                             data-category="non-vegetarian">
+
+                        <div class="menu-img">
+
+                            <img
+                                src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80"
+                                alt="Grilled steak"
+                                loading="lazy">
+
+                            <span class="tag">
+                                CHEF'S PICK
+                            </span>
+
+                        </div>
+
+                        <div class="menu-info">
+
+                            <div class="menu-title">
+                                <h3>Herb Grilled Steak</h3>
+                                <span class="price">₹690</span>
+                            </div>
+
+                            <p>
+                                Premium grilled steak with herbs,
+                                roasted vegetables and sauce.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- ITEM 3 -->
+
+                    <article class="menu-card"
+                             data-category="vegetarian">
+
+                        <div class="menu-img">
+
+                            <img
+                                src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=800&q=80"
+                                alt="Creamy pasta"
+                                loading="lazy">
+
+                            <span class="tag">
+                                VEG
+                            </span>
+
+                        </div>
+
+                        <div class="menu-info">
+
+                            <div class="menu-title">
+                                <h3>Truffle Pasta</h3>
+                                <span class="price">₹420</span>
+                            </div>
+
+                            <p>
+                                Handmade pasta with creamy truffle
+                                sauce and parmesan.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- ITEM 4 -->
+
+                    <article class="menu-card"
+                             data-category="non-vegetarian">
+
+                        <div class="menu-img">
+
+                            <img
+                                src="https://images.unsplash.com/photo-1532550907401-a500c9a57435?auto=format&fit=crop&w=800&q=80"
+                                alt="Chicken dish"
+                                loading="lazy">
+
+                            <span class="tag">
+                                NON-VEG
+                            </span>
+
+                        </div>
+
+                        <div class="menu-info">
+
+                            <div class="menu-title">
+                                <h3>Roasted Chicken</h3>
+                                <span class="price">₹520</span>
+                            </div>
+
+                            <p>
+                                Herb roasted chicken served with
+                                seasonal vegetables.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- ITEM 5 -->
+
+                    <article class="menu-card"
+                             data-category="special">
+
+                        <div class="menu-img">
+
+                            <img
+                                src="https://images.unsplash.com/photo-1563379926898-05f4575a45d8?auto=format&fit=crop&w=800&q=80"
+                                alt="Special pasta"
+                                loading="lazy">
+
+                            <span class="tag">
+                                SPECIAL
+                            </span>
+
+                        </div>
+
+                        <div class="menu-info">
+
+                            <div class="menu-title">
+                                <h3>Seafood Linguine</h3>
+                                <span class="price">₹760</span>
+                            </div>
+
+                            <p>
+                                Fresh seafood, linguine pasta and
+                                signature tomato sauce.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- ITEM 6 -->
+
+                    <article class="menu-card"
+                             data-category="special">
+
+                        <div class="menu-img">
+
+                            <img
+                                src="https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=800&q=80"
+                                alt="Chocolate dessert"
+                                loading="lazy">
+
+                            <span class="tag">
+                                SPECIAL
+                            </span>
+
+                        </div>
+
+                        <div class="menu-info">
+
+                            <div class="menu-title">
+                                <h3>Chocolate Delight</h3>
+                                <span class="price">₹260</span>
+                            </div>
+
+                            <p>
+                                Rich chocolate dessert with creamy
+                                vanilla and seasonal berries.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             GALLERY
+             ===================================================== -->
+
+        <section class="gallery" id="gallery">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <div class="small">
+                        Experience
+                    </div>
+
+                    <h2>
+                        Our Gallery
+                    </h2>
+
+                    <p>
+                        Take a glimpse into the food, people and
+                        atmosphere that make Savora special.
+                    </p>
+
+                </div>
+
+
+                <div class="gallery-grid">
+
+                    <div class="gallery-item large">
+                        <img
+                            src="https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?auto=format&fit=crop&w=1200&q=80"
+                            alt="Restaurant interior"
+                            loading="lazy">
+                    </div>
+
+                    <div class="gallery-item">
+                        <img
+                            src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=800&q=80"
+                            alt="Fine dining"
+                            loading="lazy">
+                    </div>
+
+                    <div class="gallery-item">
+                        <img
+                            src="https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=800&q=80"
+                            alt="Restaurant table"
+                            loading="lazy">
+                    </div>
+
+                    <div class="gallery-item">
+                        <img
+                            src="https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?auto=format&fit=crop&w=800&q=80"
+                            alt="Restaurant seating"
+                            loading="lazy">
+                    </div>
+
+                    <div class="gallery-item">
+                        <img
+                            src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80"
+                            alt="Restaurant ambiance"
+                            loading="lazy">
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             RESERVATION
+             ===================================================== -->
+
+        <section class="reservation" id="reservation">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <div class="small">
+                        Book Your Experience
+                    </div>
+
+                    <h2>
+                        Reserve A Table
+                    </h2>
+
+                    <p>
+                        Plan your perfect dining experience at Savora.
+                    </p>
+
+                </div>
+
+
+                <div class="reservation-box">
+
+                    <form id="reservationForm"
+                          class="reservation-form">
+
+                        <div class="form-group">
+
+                            <label for="name">
+                                FULL NAME *
+                            </label>
+
+                            <input
+                                type="text"
+                                id="name"
+                                placeholder="Enter your name"
+                                required>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="email">
+                                EMAIL *
+                            </label>
+
+                            <input
+                                type="email"
+                                id="email"
+                                placeholder="Enter your email"
+                                required>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="phone">
+                                PHONE NUMBER *
+                            </label>
+
+                            <input
+                                type="tel"
+                                id="phone"
+                                placeholder="Enter your phone number"
+                                required>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="guests">
+                                NUMBER OF GUESTS *
+                            </label>
+
+                            <select id="guests" required>
+
+                                <option value="">
+                                    Select guests
+                                </option>
+
+                                <option value="1">
+                                    1 Guest
+                                </option>
+
+                                <option value="2">
+                                    2 Guests
+                                </option>
+
+                                <option value="3">
+                                    3 Guests
+                                </option>
+
+                                <option value="4">
+                                    4 Guests
+                                </option>
+
+                                <option value="5">
+                                    5 Guests
+                                </option>
+
+                                <option value="6">
+                                    6 Guests
+                                </option>
+
+                                <option value="7">
+                                    7 Guests
+                                </option>
+
+                                <option value="8">
+                                    8 Guests
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="date">
+                                DATE *
+                            </label>
+
+                            <input
+                                type="date"
+                                id="date"
+                                required>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="time">
+                                TIME *
+                            </label>
+
+                            <select id="time" required>
+
+                                <option value="">
+                                    Select time
+                                </option>
+
+                                <option>
+                                    12:00 PM
+                                </option>
+
+                                <option>
+                                    12:30 PM
+                                </option>
+
+                                <option>
+                                    01:00 PM
+                                </option>
+
+                                <option>
+                                    01:30 PM
+                                </option>
+
+                                <option>
+                                    02:00 PM
+                                </option>
+
+                                <option>
+                                    07:00 PM
+                                </option>
+
+                                <option>
+                                    07:30 PM
+                                </option>
+
+                                <option>
+                                    08:00 PM
+                                </option>
+
+                                <option>
+                                    08:30 PM
+                                </option>
+
+                                <option>
+                                    09:00 PM
+                                </option>
+
+                                <option>
+                                    09:30 PM
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group full">
+
+                            <label for="message">
+                                SPECIAL REQUEST
+                            </label>
+
+                            <textarea
+                                id="message"
+                                placeholder="Birthday, anniversary, seating preference, etc."></textarea>
+
+                        </div>
+
+
+                        <div class="reservation-submit">
+
+                            <button
+                                type="submit"
+                                class="btn btn-primary"
+                                style="width:100%;">
+                                Confirm Reservation
+                            </button>
+
+                        </div>
+
+                    </form>
+
+
+                    <div class="confirmation"
+                         id="confirmation">
+
+                        <strong>
+                            ✓ Reservation Request Received!
+                        </strong>
+
+                        <br>
+
+                        Thank you for choosing Savora.
+                        We have received your reservation request
+                        and will confirm your booking shortly.
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             LOCATION
+             ===================================================== -->
+
+        <section class="location" id="location">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <div class="small">
+                        Visit Us
+                    </div>
+
+                    <h2>
+                        Our Location
+                    </h2>
+
+                    <p>
+                        Come experience Savora in person.
+                    </p>
+
+                </div>
+
+
+                <div class="location-grid">
+
+                    <div class="location-card">
+
+                        <h3>
+                            Find Savora
+                        </h3>
+
+
+                        <div class="location-row">
+
+                            <div class="location-icon">
+                                📍
+                            </div>
+
+                            <div>
+                                <strong>Address</strong>
+                                <span>
+                                    24 Culinary Avenue,<br>
+                                    City Centre, India
+                                </span>
+                            </div>
+
+                        </div>
+
+
+                        <div class="location-row">
+
+                            <div class="location-icon">
+                                📞
+                            </div>
+
+                            <div>
+                                <strong>Phone</strong>
+                                <span>
+                                    +91 98765 43210
+                                </span>
+                            </div>
+
+                        </div>
+
+
+                        <div class="location-row">
+
+                            <div class="location-icon">
+                                ✉️
+                            </div>
+
+                            <div>
+                                <strong>Email</strong>
+                                <span>
+                                    hello@savora.com
+                                </span>
+                            </div>
+
+                        </div>
+
+
+                        <div class="location-row">
+
+                            <div class="location-icon">
+                                🕐
+                            </div>
+
+                            <div>
+                                <strong>Opening Hours</strong>
+                                <span>
+                                    Monday - Sunday<br>
+                                    11:30 AM - 10:30 PM
+                                </span>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="map-box">
+
+                        <div class="map-content">
+
+                            <h3>
+                                📍 Savora Restaurant
+                            </h3>
+
+                            <p>
+                                24 Culinary Avenue,
+                                City Centre, India
+                            </p>
+
+                            <a
+                                href="https://www.google.com/maps/search/?api=1&query=restaurant"
+                                target="_blank"
+                                class="btn btn-primary">
+                                Open In Maps
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             BLOG
+             ===================================================== -->
+
+        <section class="blog" id="blog">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <div class="small">
+                        From Our Kitchen
+                    </div>
+
+                    <h2>
+                        Latest Stories
+                    </h2>
+
+                    <p>
+                        Discover food stories, chef tips and
+                        inspiration from Savora.
+                    </p>
+
+                </div>
+
+
+                <div class="blog-grid">
+
+                    <article class="blog-card">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=900&q=80"
+                            alt="Chef cooking"
+                            loading="lazy">
+
+                        <div class="blog-content">
+
+                            <div class="blog-date">
+                                Culinary
+                            </div>
+
+                            <h3>
+                                The Art Of Fresh Ingredients
+                            </h3>
+
+                            <p>
+                                Discover why choosing fresh,
+                                seasonal ingredients makes every
+                                dish more memorable.
+                            </p>
+
+                            <a href="#blog" class="read-more">
+                                READ MORE →
+                            </a>
+
+                        </div>
+
+                    </article>
+
+
+                    <article class="blog-card">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=900&q=80"
+                            alt="Restaurant dining"
+                            loading="lazy">
+
+                        <div class="blog-content">
+
+                            <div class="blog-date">
+                                Experience
+                            </div>
+
+                            <h3>
+                                Creating The Perfect Dinner
+                            </h3>
+
+                            <p>
+                                From lighting to plating, explore
+                                what makes an unforgettable dining
+                                experience.
+                            </p>
+
+                            <a href="#blog" class="read-more">
+                                READ MORE →
+                            </a>
+
+                        </div>
+
+                    </article>
+
+
+                    <article class="blog-card">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=900&q=80"
+                            alt="Healthy food"
+                            loading="lazy">
+
+                        <div class="blog-content">
+
+                            <div class="blog-date">
+                                Inspiration
+                            </div>
+
+                            <h3>
+                                A Taste Of Seasonal Cooking
+                            </h3>
+
+                            <p>
+                                Learn how our kitchen celebrates
+                                ingredients at their freshest.
+                            </p>
+
+                            <a href="#blog" class="read-more">
+                                READ MORE →
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             CALL TO ACTION
+             ===================================================== -->
+
+        <section class="cta">
+
+            <div class="container">
+
+                <h2>
+                    Your Table Is Waiting
+                </h2>
+
+                <p>
+                    Make your next meal memorable.
+                    Reserve your table at Savora today.
+                </p>
+
+                <a href="#reservation" class="btn">
+                    Reserve Now
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================================================
+         FOOTER
+         ========================================================= -->
+
+    <footer>
+
+        <div class="footer-grid">
+
+            <div class="footer-brand">
+
+                <div class="logo">
+                    SAVORA
+                    <span>FINE DINING</span>
+                </div>
+
+                <p>
+                    A place where exceptional food,
+                    warm hospitality and beautiful
+                    moments come together.
+                </p>
+
+            </div>
+
+
+            <div>
+
+                <h4>
+                    QUICK LINKS
+                </h4>
+
+                <ul class="footer-links">
+
+                    <li>
+                        <a href="#home">Home</a>
+                    </li>
+
+                    <li>
+                        <a href="#about">About Us</a>
+                    </li>
+
+                    <li>
+                        <a href="#menu">Menu</a>
+                    </li>
+
+                    <li>
+                        <a href="#gallery">Gallery</a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+            <div>
+
+                <h4>
+                    SERVICES
+                </h4>
+
+                <ul class="footer-links">
+
+                    <li>
+                        <a href="#reservation">
+                            Reservations
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#location">
+                            Location
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#blog">
+                            Blog
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#menu">
+                            Our Menu
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+            <div>
+
+                <h4>
+                    FOLLOW US
+                </h4>
+
+                <div class="socials">
+
+                    <a
+                        href="https://www.facebook.com/"
+                        target="_blank"
+                        class="social"
+                        aria-label="Facebook">
+                        f
+                    </a>
+
+                    <a
+                        href="https://www.instagram.com/"
+                        target="_blank"
+                        class="social"
+                        aria-label="Instagram">
+                        ◎
+                    </a>
+
+                    <a
+                        href="https://twitter.com/"
+                        target="_blank"
+                        class="social"
+                        aria-label="Twitter">
+                        𝕏
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="copyright">
+
+            © 2026 SAVORA FINE DINING.
+            ALL RIGHTS RESERVED.
+
+        </div>
+
+    </footer>
+
+
+    <!-- BACK TO TOP -->
+
+    <button
+        class="top-btn"
+        id="topBtn"
+        aria-label="Back to top">
+        ↑
+    </button>
+
+
+    <!-- =========================================================
+         JAVASCRIPT
+         ========================================================= -->
+
+    <script>
+
+        /* =====================================================
+           MOBILE NAVIGATION
+           ===================================================== */
+
+        const menuToggle =
+            document.getElementById("menuToggle");
+
+        const navLinks =
+            document.getElementById("navLinks");
+
+
+        menuToggle.addEventListener("click", function () {
+
+            navLinks.classList.toggle("open");
+
+            if (navLinks.classList.contains("open")) {
+                menuToggle.textContent = "✕";
+            } else {
+                menuToggle.textContent = "☰";
+            }
+
+        });
+
+
+        /* Close mobile navigation after clicking a link */
+
+        document.querySelectorAll(".nav-links a")
+            .forEach(function (link) {
+
+                link.addEventListener("click", function () {
+
+                    navLinks.classList.remove("open");
+
+                    menuToggle.textContent = "☰";
+
+                });
+
+            });
+
+
+        /* =====================================================
+           HEADER SCROLL EFFECT
+           ===================================================== */
+
+        const header =
+            document.getElementById("header");
+
+        const topBtn =
+            document.getElementById("topBtn");
+
+
+        window.addEventListener("scroll", function () {
+
+            if (window.scrollY > 80) {
+
+                header.classList.add("scrolled");
+
+                topBtn.classList.add("show");
+
+            } else {
+
+                header.classList.remove("scrolled");
+
+                topBtn.classList.remove("show");
+
+            }
+
+        });
+
+
+        /* =====================================================
+           BACK TO TOP
+           ===================================================== */
+
+        topBtn.addEventListener("click", function () {
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+
+        });
+
+
+        /* =====================================================
+           MENU FILTER
+           ===================================================== */
+
+        const filterButtons =
+            document.querySelectorAll(".filter-btn");
+
+        const menuCards =
+            document.querySelectorAll(".menu-card");
+
+
+        filterButtons.forEach(function (button) {
+
+            button.addEventListener("click", function () {
+
+                /* Remove active state */
+
+                filterButtons.forEach(function (btn) {
+
+                    btn.classList.remove("active");
+
+                });
+
+
+                /* Add active state */
+
+                button.classList.add("active");
+
+
+                const selectedCategory =
+                    button.getAttribute("data-filter");
+
+
+                /* Filter menu items */
+
+                menuCards.forEach(function (card) {
+
+                    const cardCategory =
+                        card.getAttribute("data-category");
+
+
+                    if (
+                        selectedCategory === "all" ||
+                        cardCategory === selectedCategory
+                    ) {
+
+                        card.classList.remove("hide");
+
+                    } else {
+
+                        card.classList.add("hide");
+
+                    }
+
+                });
+
+            });
+
+        });
+
+
+        /* =====================================================
+           RESERVATION DATE
+           ===================================================== */
+
+        const dateInput =
+            document.getElementById("date");
+
+
+        /* Prevent selecting past dates */
+
+        const today =
+            new Date().toISOString().split("T")[0];
+
+        dateInput.min = today;
+
+
+        /* =====================================================
+           RESERVATION FORM
+           ===================================================== */
+
+        const reservationForm =
+            document.getElementById("reservationForm");
+
+        const confirmation =
+            document.getElementById("confirmation");
+
+
+        reservationForm.addEventListener("submit", function (event) {
+
+            event.preventDefault();
+
+
+            const name =
+                document.getElementById("name").value.trim();
+
+            const email =
+                document.getElementById("email").value.trim();
+
+            const phone =
+                document.getElementById("phone").value.trim();
+
+            const guests =
+                document.getElementById("guests").value;
+
+            const date =
+                document.getElementById("date").value;
+
+            const time =
+                document.getElementById("time").value;
+
+
+            /* Basic validation */
+
+            if (
+                !name ||
+                !email ||
+                !phone ||
+                !guests ||
+                !date ||
+                !time
+            ) {
+
+                alert(
+                    "Please complete all required reservation fields."
+                );
+
+                return;
+
+            }
+
+
+            /* Show confirmation */
+
+            confirmation.innerHTML =
+
+                "<strong>✓ Reservation Request Received!</strong>" +
+                "<br><br>" +
+                "Thank you, " +
+                name +
+                ". Your request for " +
+                guests +
+                " guest(s) on " +
+                date +
+                " at " +
+                time +
+                " has been received." +
+                "<br>" +
+                "We will confirm your reservation shortly.";
+
+
+            confirmation.classList.add("show");
+
+
+            /* Clear form */
+
+            reservationForm.reset();
+
+
+            /* Keep date restriction */
+
+            dateInput.min = today;
+
+
+            /* Scroll confirmation into view */
+
+            confirmation.scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+
+        });
+
+
+        /* =====================================================
+           ACTIVE NAVIGATION
+           ===================================================== */
+
+        const sections =
+            document.querySelectorAll("section[id]");
+
+        const navigationLinks =
+            document.querySelectorAll(".nav-links a");
+
+
+        window.addEventListener("scroll", function () {
+
+            let currentSection = "";
+
+
+            sections.forEach(function (section) {
+
+                const sectionTop =
+                    section.offsetTop - 150;
+
+                const sectionHeight =
+                    section.offsetHeight;
+
+                if (
+                    window.scrollY >= sectionTop &&
+                    window.scrollY < sectionTop + sectionHeight
+                ) {
+
+                    currentSection =
+                        section.getAttribute("id");
+
+                }
+
+            });
+
+
+            navigationLinks.forEach(function (link) {
+
+                link.classList.remove("active");
+
+
+                const href =
+                    link.getAttribute("href");
+
+
+                if (
+                    href === "#" + currentSection
+                ) {
+
+                    link.classList.add("active");
+
+                }
+
+            });
+
+        });
+
+
+        /* =====================================================
+           IMAGE ERROR FALLBACK
+           ===================================================== */
+
+        document.querySelectorAll("img")
+            .forEach(function (image) {
+
+                image.addEventListener("error", function () {
+
+                    this.style.background =
+                        "#222";
+
+                    this.style.objectFit =
+                        "cover";
+
+                });
+
+            });
+
+
+        /* =====================================================
+           PAGE LOAD
+           ===================================================== */
+
+        window.addEventListener("load", function () {
+
+            document.body.classList.add("loaded");
+
+        });
+
+    </script>
+
+</body>
+</html>
